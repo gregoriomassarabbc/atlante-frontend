@@ -1,0 +1,18 @@
+schema: spec-driven
+
+references:
+  -id: atlante-shared-specs
+  remote: git@github.com:gregoriomassarabbc/atlante-specs.git
+
+context: |
+  This repository contains Atlante's web app, developed alongside a backend and a mobile app.
+  Cross-platform specifications live in the referenced atlante-shared-specs repository;
+  Read it before planning a change, anddon't restate it here.
+  Planning here covers web-specific work and aligns with those shared specifications.
+
+rules:
+  proposal:
+    - List every shared-spec requirement this change implements or depends on with its spec ID and requirement name
+  specs:
+    - Never copy a shared requirement into this repo, but reference by spec ID and requirement name
+    - Only specify behavior that differs per platform or exists only on web
