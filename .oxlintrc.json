@@ -1,8 +1,31 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
+  "jsPlugins": [{ "name": "architecture", "specifier": "./lint/architecture.js" }],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "architecture/feature-boundaries": "error"
+  },
+  "ignorePatterns": ["src/app/routeTree.gen.ts"],
+  "overrides": [
+    {
+      "files": ["src/core/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app", "@/app/**", "@/features", "@/features/**"], "message": "Core must not import app or features." },
+          { "regex": "^(\\.\\./)+(app|features)(/|$)", "message": "Core must not import app or features." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/app", "@/app/**", "@/features", "@/features/**"], "message": "Features must not import app or other features." },
+          { "regex": "^(\\.\\./)+app(/|$)", "message": "Features must not import app." }
+        ] }]
+      }
+    }
+  ]
 }
