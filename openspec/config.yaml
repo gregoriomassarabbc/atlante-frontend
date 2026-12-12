@@ -1,8 +1,7 @@
-schema: spec-driven
+schema: careful-planning
 
 references:
-  -id: atlante-shared-specs
-  remote: git@github.com:gregoriomassarabbc/atlante-specs.git
+  - atlante-shared-specs
 
 context: |
   This repository contains Atlante's web app, developed alongside a backend and a mobile app.
