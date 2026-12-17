@@ -29,11 +29,11 @@ The web application SHALL provide typed route composition and an in-memory serve
 - **THEN** its query client SHALL start without that cached data and SHALL NOT restore it from persistent browser storage
 
 ### Requirement: Repeatable verification gates
-The project SHALL expose verification commands for type checking, linting, formatting, tests, and a static production build. CI SHALL run these gates and preserve the static build artifact.
+The project SHALL expose verification commands for type checking, linting, formatting, tests, static production build, and generated-token freshness. CI SHALL run these gates and preserve the static build artifact.
 
 #### Scenario: Pull request verification
 - **WHEN** CI runs for a change
-- **THEN** it SHALL report typecheck, lint, format, test, and build failures without publishing a successful build for that change
+- **THEN** it SHALL report typecheck, lint, format, test, build, and generated-token freshness failures without publishing a successful build for that change
 
 #### Scenario: Static build
 - **WHEN** a verified production build completes

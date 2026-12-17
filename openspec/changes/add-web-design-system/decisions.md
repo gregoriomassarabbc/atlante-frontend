@@ -1,10 +1,11 @@
 # Decisions: add-web-design-system
 
 Confirmed with the user on 2026-12-14.
+Course-aligned web interaction, accessibility, and production-preview revisions confirmed on 2026-12-17.
 
 ## Summary
 
-Add a Figma-backed web design-system foundation using the existing React and CSS stack. Consume pinned, generated tokens from a separate neutral source, preserve existing shell behavior and breakpoints, and provide a dev-only component showcase. Keep domain behavior and feature screens out of this change.
+Add a Figma-backed web design-system foundation using the existing React and CSS stack. Consume pinned, generated tokens from a separate neutral source, preserve existing shell behavior and breakpoints, and provide a dev-only component showcase. Adopt course-aligned interaction, accessibility, and production-exclusion contracts while keeping domain behavior and feature screens out of this change.
 
 ## Decisions
 
@@ -31,14 +32,14 @@ Add a Figma-backed web design-system foundation using the existing React and CSS
 
 ### D4 — Web shell and previews
 - **Question**: How should the design system integrate with the shell and expose component examples?
-- **Decision**: Integrate into the existing responsive shell without changing navigation behavior or established breakpoints. Default buttons to Figma Compact and keep Touch available. Add a dev-only in-app component showcase, excluded from production behavior. Review responsive visuals manually in a browser; do not add Playwright for this change.
+- **Decision**: Integrate into the existing responsive shell without changing navigation behavior or established breakpoints. Default buttons to Figma Compact and keep Touch available. Add a dev-only in-app component showcase covering every supported component, Figma variant, size, and meaningful state in the active system theme. Exclude both its route and its showcase-only code from production build output. Review responsive visuals manually in a browser; do not add Playwright for this change.
 - **Alternatives**: Change established breakpoints; add a separate Storybook workbench; omit component previews or add automated browser testing.
 - **Why**: Preserve existing shell behavior and provide a lightweight preview surface without adding a separate workbench or test stack.
 - **Depends on**: D3
 
 ### D5 — Shared primitive scope and caller responsibilities
 - **Question**: Which reusable components and state responsibilities belong in this foundation?
-- **Decision**: Include verified foundations and primitives only: theme and typography, buttons, single-line and multiline fields, semantic chips, banners, icons, explicit sheet/dialog variants, toast, skeleton, checkbox, and navigation-item primitive. Fields display caller-provided validation/error state; callers provide localized text through existing localization mechanisms. Do not invent motion or automatic overlay breakpoints.
+- **Decision**: Include verified foundations and primitives only: theme and typography, buttons, single-line and multiline fields, semantic chips, banners, icons, explicit sheet/dialog variants, toast, skeleton, checkbox, and navigation-item primitive. Fields display caller-provided validation/error state; callers provide localized text through existing localization mechanisms. Use the course-aligned interaction and motion rules in D8; do not invent additional motion or automatic overlay breakpoints.
 - **Alternatives**: Include feature composites and feature-specific copy; let fields implement domain validation; infer overlay layouts from new thresholds.
 - **Why**: Keep the foundation reusable and avoid duplicating domain and feature behavior.
 - **Depends on**: D1, D2, D3
@@ -52,10 +53,24 @@ Add a Figma-backed web design-system foundation using the existing React and CSS
 
 ### D7 — Accessibility and compatibility
 - **Question**: What acceptance and compatibility guarantees apply to this change?
-- **Decision**: Preserve native semantics, accessible names, and designed focus states. Defer manual accessibility acceptance and do not claim a WCAG conformance audit. Keep this additive: do not change APIs, domain behavior, authentication, persistence, offline behavior, or feature flows.
+- **Decision**: Preserve native semantics and require caller-supplied accessible names for icon-only controls; hide icons next to visible text from assistive technology. Keyboard focus shows the designed ring, except menu items and options use their Highlighted state; error inputs and text areas use the danger ring. Mouse-click focus does not show a button focus ring. Text follows browser default font size and page zoom, controls grow beyond Figma minimum heights, and single-line labels truncate with an ellipsis. Defer manual accessibility acceptance and do not claim a WCAG conformance audit. Keep this additive: do not change APIs, domain behavior, authentication, persistence, offline behavior, or feature flows.
 - **Alternatives**: Claim formal accessibility acceptance in this change; modify shared product behavior alongside the primitives.
 - **Why**: Keep the scope to the design-system foundation while retaining accessibility affordances in the components.
 - **Depends on**: D5
+
+### D8 — Course-aligned component behavior
+- **Question**: Which course interaction contracts should the web foundation adopt?
+- **Decision**:
+  - Dialogs and bottom sheets trap keyboard focus while open, close on Escape or a scrim click, and return focus to their trigger. Any supported menus and popovers close on Escape or an outside click and return focus to their trigger. Progress dialogs have no close control and ignore Escape and scrim clicks; only the caller ending progress dismisses them.
+  - Keep layout variants explicitly selected. Bottom sheets are available only in the existing phone navigation mode (width below 780 CSS px); they slide from the bottom and close through their close action, Escape, or a scrim click, not by dragging. Do not adopt the course's different phone condition or change the 780px/1200px navigation thresholds.
+  - Loading buttons replace their leading icon with a spinner, suppress pointer and keyboard activation, and expose busy state to assistive technology. Loading submit buttons also prevent repeat submission through Enter in a form field.
+  - Place toasts at the viewport's bottom center, with one visible at a time and a close control on every toast. A new toast replaces the current one and starts its own timeout. Success toasts close after 4 seconds of unpaused time; error toasts remain until closed or replaced. Pause success timers while hovered, focused within, or the window lacks focus; resume the remaining time only when all pause conditions end. Rightward swipes dismiss toasts.
+  - Title and general multiline text fields grow without an inner scrollbar. Description fields grow while their containing panel body scrolls when necessary. Recalculate for initial values, edits, available width, and text scaling without changing caller-owned text or validation.
+  - Skeletons shimmer between approved skeleton and highlight colors about every 1.2 seconds. With reduced motion enabled, skeletons are static and bottom sheets, dialogs, and toasts appear and disappear without sliding or scaling.
+  - Preserve the separate token source, existing button defaults, and deferred domain-label palette mappings. Verify these behavior contracts with the existing test/build stack and manual browser checks, without adding Playwright or claiming a formal accessibility audit.
+- **Alternatives**: Retain generic visual-state requirements and route-only preview exclusion.
+- **Why**: Align the selected web design-system behaviors with the course while preserving the chosen Atlante architecture and responsive shell.
+- **Depends on**: D4, D5, D7
 
 ## Facts
 
@@ -66,6 +81,7 @@ Add a Figma-backed web design-system foundation using the existing React and CSS
 - The inspected Figma shared-label picker exposes Accent, Success, and Warning only, while the shared `domain-label` specification defines 20 identifiers — source: Figma node `2326:4`; `atlante-shared-specs` spec `domain-label`.
 - The shared text-validation rules already exist and must not be reimplemented by web fields — source: `atlante-shared-specs` spec `text-length`.
 - No existing web OpenSpec design-system capability was present when this change was started — source: `openspec list --json` and `openspec/specs/` inspection.
+- Course reference for overlays, loading buttons, toast behavior, text growth, reduced motion, accessibility, and production preview exclusion: `https://github.com/philipplackner/cardigan-frontend/blob/09-design-system/openspec/specs/web-design-system/spec.md`.
 
 ## Out of scope
 

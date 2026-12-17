@@ -48,10 +48,10 @@ At widths of 1200px and wider, the application SHALL use the browser-width works
 - **THEN** the shell SHALL show the full workspace sidebar and main area
 
 ### Requirement: Theme and visual state compatibility
-The responsive shell SHALL support both the light and dark theme states represented in Figma and accept child content without implementing product loading, empty, error, or populated screens. Shell verification SHALL use inert test content; feature-specific Figma state rendering is deferred to the corresponding feature changes.
+The responsive shell SHALL follow the operating-system light or dark preference without a user theme-selection control and accept child content without implementing product loading, empty, error, or populated screens. Shell verification SHALL use inert test content; feature-specific Figma state rendering is deferred to the corresponding feature changes.
 
 #### Scenario: Theme switch
-- **WHEN** the user or system changes from the light theme to the dark theme
+- **WHEN** the operating system changes from the light theme to the dark theme
 - **THEN** the shell SHALL change its semantic presentation without changing navigation structure or route state
 
 #### Scenario: Shell accepts test content
