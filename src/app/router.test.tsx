@@ -32,6 +32,22 @@ it('boots the application route through the configured router and provider', asy
   expect(router.state.location.pathname).toBe('/')
 })
 
+it('renders the component showcase through its development-only route', async () => {
+  const queryClient = createQueryClient()
+  const router = createAppRouter(
+    queryClient,
+    createMemoryHistory({ initialEntries: ['/__design-system'] }),
+  )
+  render(
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  )
+  expect(
+    await screen.findByRole('heading', { name: 'Atlante component showcase' }),
+  ).toBeTruthy()
+})
+
 it('shares the query client between a fixture route loader and its consumer', async () => {
   const queryClient = createQueryClient()
   let fetchCount = 0

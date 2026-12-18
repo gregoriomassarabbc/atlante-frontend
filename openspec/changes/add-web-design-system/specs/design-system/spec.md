@@ -148,19 +148,8 @@ Web design-system chips SHALL expose only the verified Accent, Success, and Warn
 - **WHEN** a domain-label color identifier has no approved Figma mapping
 - **THEN** the design system SHALL NOT silently substitute one of the three semantic tones
 
-### Requirement: Web feedback and utility states
-Web banners, toast, skeleton, checkbox, and navigation-item primitives SHALL expose the verified Figma visual states without introducing feature-specific data or copy.
-
-#### Scenario: Checkbox selection
-- **WHEN** a caller supplies checked or unchecked state
-- **THEN** the checkbox SHALL present the matching state
-
-#### Scenario: Feedback banner
-- **WHEN** a caller selects error, warning, or success feedback
-- **THEN** the banner SHALL present the corresponding semantic variant
-
 ### Requirement: Web toast presentation and replacement
-Toasts SHALL appear at the viewport's bottom center, with only one visible at a time and a close control on every toast. A new toast SHALL replace the current one and start its own timeout. Error toasts SHALL remain until closed or replaced. Rightward swipes SHALL dismiss toasts.
+Toasts SHALL appear at the viewport's bottom center, with only one visible at a time and a close control on every toast. A new toast SHALL replace the current one and start its own timeout. Error toasts SHALL remain until closed or replaced. A toast SHALL dismiss only for a rightward swipe of at least 40 CSS px with horizontal-dominant movement; leftward and vertical gestures SHALL NOT dismiss it.
 
 #### Scenario: Persistent error
 - **WHEN** an error toast has been showing for a minute without user action or a replacement
@@ -174,9 +163,13 @@ Toasts SHALL appear at the viewport's bottom center, with only one visible at a 
 - **WHEN** the user activates a toast's close control
 - **THEN** the toast SHALL disappear
 
-#### Scenario: Rightward swipe
-- **WHEN** a user swipes a toast to the right
+#### Scenario: Rightward swipe reaches dismissal threshold
+- **WHEN** a user swipes a toast at least 40 CSS px to the right with horizontal-dominant movement
 - **THEN** it SHALL close
+
+#### Scenario: Swipe does not meet dismissal conditions
+- **WHEN** a user swipes a toast less than 40 CSS px to the right, to the left, or with vertical-dominant movement
+- **THEN** it SHALL remain visible
 
 ### Requirement: Web success toast timers pause and resume
 A success toast SHALL close after 4 seconds of unpaused time. Its timer SHALL pause while the pointer is over it, focus is inside it, or the window lacks focus. It SHALL resume with the remaining time only when all pause conditions have ended.
@@ -202,18 +195,18 @@ A success toast SHALL close after 4 seconds of unpaused time. Its timer SHALL pa
 - **THEN** the timer SHALL remain paused until all pause conditions have ended
 
 ### Requirement: Web skeleton shimmer respects reduced motion
-Skeleton placeholders SHALL shimmer between the approved skeleton and skeleton-highlight colors with a cycle of approximately 1.2 seconds. When the user prefers reduced motion, they SHALL show the static skeleton color without shimmer.
+Skeleton placeholders SHALL shimmer between `color/bg/subtle` as the base and `color/bg/surface` as the highlight with a cycle of approximately 1.2 seconds. This highlight mapping is an explicit user-approved reuse of an existing semantic token; Figma supplies only the static base color. When the user prefers reduced motion, placeholders SHALL show static `color/bg/subtle` without shimmer.
 
 #### Scenario: Default skeleton motion
 - **WHEN** a skeleton is visible and reduced motion is not requested
-- **THEN** it SHALL shimmer using the approved colors with an approximately 1.2-second cycle
+- **THEN** it SHALL shimmer between `color/bg/subtle` and `color/bg/surface` with an approximately 1.2-second cycle
 
 #### Scenario: Reduced motion for skeletons
 - **WHEN** the user enables reduced motion while skeletons are visible
-- **THEN** they SHALL show the static skeleton color without motion
+- **THEN** they SHALL show static `color/bg/subtle` without motion
 
 ### Requirement: Web modal overlays manage keyboard focus and dismissal
-Dialogs and bottom sheets SHALL keep keyboard focus inside while open, close on Escape or a scrim click except during progress, and return focus to their trigger on dismissal. Any supported menus and popovers SHALL close on Escape or an outside click and return focus to their trigger.
+Dialogs and bottom sheets SHALL display a black scrim at 32% opacity (`rgba(0, 0, 0, 0.32)`) in both themes. This is a user-approved Web-only client mapping, not Figma-derived or a shared token. They SHALL keep keyboard focus inside while open, close on Escape or a scrim click except during progress, and return focus to their trigger on dismissal. Any supported menus and popovers SHALL close on Escape or an outside click and return focus to their trigger.
 
 #### Scenario: Dialog focus wraps
 - **WHEN** the user presses Tab on the last focusable control or Shift+Tab on the first focusable control in an open dialog or bottom sheet
@@ -243,11 +236,11 @@ A Progress dialog SHALL have no close control and SHALL NOT close on Escape or a
 - **THEN** the dialog SHALL close and focus SHALL return to its trigger
 
 ### Requirement: Web bottom sheets are explicit phone overlays
-Bottom sheets SHALL be used only in the existing responsive shell's phone navigation mode, below 780 CSS px wide. Their layout SHALL remain explicitly selected rather than automatically inferred. They SHALL enter from the bottom and close through their close action, Escape, or a scrim click, not through dragging, subject to reduced-motion behavior.
+Bottom sheets SHALL be used only in the existing responsive shell's phone navigation mode, below 780 CSS px wide. Their layout SHALL remain explicitly selected rather than automatically inferred. When reduced motion is not requested, they SHALL enter from the bottom over 200ms with ease-out. Reduced motion SHALL disable this entry transition. They SHALL close through their close action, Escape, or a scrim click, not through dragging.
 
 #### Scenario: Phone bottom sheet
 - **WHEN** a caller opens a bottom sheet in phone navigation mode and reduced motion is not requested
-- **THEN** it SHALL slide in from the bottom and keep keyboard focus inside
+- **THEN** it SHALL slide in from the bottom over 200ms with ease-out and keep keyboard focus inside
 
 #### Scenario: Drag does not dismiss
 - **WHEN** a user drags an open bottom sheet
@@ -273,6 +266,23 @@ When the user prefers reduced motion, bottom sheets, dialogs, and toasts SHALL a
 - **THEN** the transition SHALL occur without sliding or scaling
 
 ## MODIFIED Requirements
+
+### Requirement: Web feedback and utility states
+Web banners, toast, skeleton, checkbox, and navigation-item primitives SHALL expose the verified Figma visual states without introducing feature-specific data or copy.
+
+The checked checkbox SHALL retain the exact Figma mark path and use `color/text/on-accent` as its paint in both themes. This Web-only accessibility override changes only the exported fixed-white paint, not the SVG path geometry.
+
+#### Scenario: Checkbox selection
+- **WHEN** a caller supplies checked or unchecked state
+- **THEN** the checkbox SHALL present the matching state
+
+#### Scenario: Checkbox mark uses theme-aware contrast
+- **WHEN** the checkbox is checked in either theme
+- **THEN** its exact Figma mark path SHALL use `color/text/on-accent` paint
+
+#### Scenario: Feedback banner
+- **WHEN** a caller selects error, warning, or success feedback
+- **THEN** the banner SHALL present the corresponding semantic variant
 
 ### Requirement: Web overlays use explicit variants
 Web sheets and dialogs SHALL use an explicit supported layout and tone variant and SHALL NOT infer a layout from new viewport-width thresholds.

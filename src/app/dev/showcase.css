@@ -1,0 +1,26 @@
+.ds-showcase,
+.ds-showcase__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  min-width: 0;
+}
+
+.ds-showcase {
+  gap: var(--spacing-xl);
+}
+
+.ds-showcase h1,
+.ds-showcase h2,
+.ds-showcase h3,
+.ds-showcase p {
+  margin: 0;
+}
+
+.ds-showcase__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}

@@ -1,0 +1,113 @@
+/* Generated from atlante-design-tokens@b9e3c17d7a0716b6f606fc3978eb4b6736a3ff48; do not edit. */
+:root {
+  color-scheme: light;
+  --color-accent-primary: #3F56B5;
+  --color-accent-subtle: #E9EDFC;
+  --color-bg-canvas: #F5F6F8;
+  --color-bg-subtle: #EEF0F4;
+  --color-bg-surface: #FFFFFF;
+  --color-border-default: #DCE0E7;
+  --color-feedback-danger: #983E40;
+  --color-feedback-danger-subtle: #FBECEE;
+  --color-feedback-success: #37654C;
+  --color-feedback-success-subtle: #E8F1EB;
+  --color-feedback-warning: #7D5A22;
+  --color-feedback-warning-subtle: #F7EFDF;
+  --color-text-muted: #626B7A;
+  --color-text-on-accent: #FFFFFF;
+  --color-text-primary: #242A35;
+  --spacing-2xl: 32px;
+  --spacing-lg: 16px;
+  --spacing-md: 12px;
+  --spacing-sm: 8px;
+  --spacing-xl: 24px;
+  --spacing-xs: 4px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-accent-primary: #A7B8FF;
+    --color-accent-subtle: #2C3758;
+    --color-bg-canvas: #13171D;
+    --color-bg-subtle: #232A35;
+    --color-bg-surface: #1C212A;
+    --color-border-default: #36404F;
+    --color-feedback-danger: #F0B2B4;
+    --color-feedback-danger-subtle: #46292E;
+    --color-feedback-success: #A0CFAD;
+    --color-feedback-success-subtle: #243D30;
+    --color-feedback-warning: #E5C28E;
+    --color-feedback-warning-subtle: #403624;
+    --color-text-muted: #A4AFBF;
+    --color-text-on-accent: #18244C;
+    --color-text-primary: #E2E7EF;
+  }
+}
+
+.text-body-default {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0rem;
+}
+
+.text-caption-default {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0rem;
+}
+
+.text-heading-page {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.4375rem;
+  font-weight: 600;
+  line-height: 1.2173913043478262;
+  letter-spacing: -0.0575rem;
+}
+
+.text-heading-panel {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.5625rem;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.0625rem;
+}
+
+.text-heading-phone {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.07rem;
+}
+
+.text-heading-section {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.2857142857142858;
+  letter-spacing: -0.0525rem;
+}
+
+.text-label-default {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3333333333333333;
+  letter-spacing: 0rem;
+}
+
+.text-metadata-default {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.4545454545454546;
+  letter-spacing: 0rem;
+}

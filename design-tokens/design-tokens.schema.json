@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:atlante:design-tokens:1.0.0",
+  "title": "Atlante design tokens",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "source", "primitives", "semantic"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileKey", "pageNodeId", "pageName", "reviewedOn"],
+      "properties": {
+        "fileKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pageNodeId": {
+          "type": "string",
+          "pattern": "^\\d+:\\d+$"
+        },
+        "pageName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewedOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "primitives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colors", "spacing", "radius", "typography"],
+      "properties": {
+        "colors": {
+          "$ref": "#/$defs/colorMap"
+        },
+        "spacing": {
+          "$ref": "#/$defs/nonNegativeDimensionMap"
+        },
+        "radius": {
+          "$ref": "#/$defs/nonNegativeDimensionMap"
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["family", "weight", "size", "lineHeight", "letterSpacing"],
+          "properties": {
+            "family": {
+              "$ref": "#/$defs/fontFamilyMap"
+            },
+            "weight": {
+              "$ref": "#/$defs/fontWeightMap"
+            },
+            "size": {
+              "$ref": "#/$defs/nonNegativeDimensionMap"
+            },
+            "lineHeight": {
+              "$ref": "#/$defs/nonNegativeDimensionMap"
+            },
+            "letterSpacing": {
+              "$ref": "#/$defs/dimensionMap"
+            }
+          }
+        }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colors", "typography"],
+      "properties": {
+        "colors": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "light", "dark"],
+              "properties": {
+                "type": {
+                  "const": "color"
+                },
+                "light": {
+                  "$ref": "#/$defs/reference"
+                },
+                "dark": {
+                  "$ref": "#/$defs/reference"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "typography": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing"],
+              "properties": {
+                "type": {
+                  "const": "typography"
+                },
+                "fontFamily": {
+                  "$ref": "#/$defs/reference"
+                },
+                "fontSize": {
+                  "$ref": "#/$defs/reference"
+                },
+                "fontWeight": {
+                  "$ref": "#/$defs/reference"
+                },
+                "lineHeight": {
+                  "$ref": "#/$defs/reference"
+                },
+                "letterSpacing": {
+                  "$ref": "#/$defs/reference"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceNodeId"],
+      "properties": {
+        "sourceNodeId": {
+          "type": "string",
+          "pattern": "^\\d+:\\d+$"
+        },
+        "collection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variableId": {
+          "type": "string",
+          "pattern": "^VariableID:"
+        },
+        "styleId": {
+          "type": "string",
+          "pattern": "^S:"
+        },
+        "styleName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["collection", "variableId"],
+          "not": {
+            "anyOf": [
+              {
+                "required": ["styleId"]
+              },
+              {
+                "required": ["styleName"]
+              }
+            ]
+          }
+        },
+        {
+          "required": ["styleId", "styleName"],
+          "not": {
+            "anyOf": [
+              {
+                "required": ["variableId"]
+              },
+              {
+                "required": ["collection"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value", "source"],
+      "properties": {
+        "type": {
+          "const": "color"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value", "unit", "source"],
+      "properties": {
+        "type": {
+          "const": "dimension"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "const": "px"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "fontFamily": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value", "source"],
+      "properties": {
+        "type": {
+          "const": "fontFamily"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "fontWeight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value", "source"],
+      "properties": {
+        "type": {
+          "const": "fontWeight"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "colorMap": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dimensionMap": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$": {
+          "$ref": "#/$defs/dimension"
+        }
+      },
+      "additionalProperties": false
+    },
+    "nonNegativeDimension": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/dimension"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "nonNegativeDimensionMap": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$": {
+          "$ref": "#/$defs/nonNegativeDimension"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fontFamilyMap": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$": {
+          "$ref": "#/$defs/fontFamily"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fontWeightMap": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$": {
+          "$ref": "#/$defs/fontWeight"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref"],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^primitives\\.(?:colors|spacing|radius|typography\\.(?:family|weight|size|lineHeight|letterSpacing))\\.[a-z][a-z0-9]*(?:[./-][a-z0-9]+)*$"
+        }
+      }
+    }
+  }
+}

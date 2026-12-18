@@ -1,39 +1,4 @@
-:root {
-  color-scheme: light;
-  --color-bg-canvas: #f5f6f8;
-  --color-bg-surface: #ffffff;
-  --color-bg-subtle: #eef0f4;
-  --color-text-primary: #242a35;
-  --color-text-muted: #626b7a;
-  --color-text-on-accent: #ffffff;
-  --color-border-default: #dce0e7;
-  --color-accent-primary: #3f56b5;
-  --color-accent-subtle: #e9edfc;
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 12px;
-  --spacing-lg: 16px;
-  --spacing-xl: 24px;
-  --spacing-2xl: 32px;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --color-bg-canvas: #13171d;
-    --color-bg-surface: #1c212a;
-    --color-bg-subtle: #232a35;
-    --color-text-primary: #e2e7ef;
-    --color-text-muted: #a4afbf;
-    --color-text-on-accent: #18244c;
-    --color-border-default: #36404f;
-    --color-accent-primary: #a7b8ff;
-    --color-accent-subtle: #2c3758;
-  }
-}
+@import '../core/design-system/tokens.css';
 
 * {
   box-sizing: border-box;
@@ -55,7 +20,7 @@ body {
     BlinkMacSystemFont,
     'Segoe UI',
     sans-serif;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 #root {
@@ -85,7 +50,8 @@ body {
 
 .app-shell__header {
   display: flex;
-  flex: 0 0 49px;
+  flex: 0 0 auto;
+  min-height: 49px;
   align-items: center;
   gap: var(--spacing-md);
   padding: 0 20px;
@@ -98,9 +64,6 @@ body {
   flex: 0 0 auto;
   align-items: center;
   gap: var(--spacing-sm);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
 }
 
 .app-shell__mobile-brand {
@@ -127,8 +90,6 @@ body {
   align-items: center;
   gap: var(--spacing-md);
   margin: 0;
-  font-size: 14px;
-  line-height: 21px;
 }
 
 .app-shell__content {
@@ -169,9 +130,13 @@ body {
   gap: var(--spacing-xs);
   min-width: 0;
   color: var(--color-text-muted);
-  font-size: 10px;
-  line-height: 15px;
   white-space: nowrap;
+}
+
+.app-shell__phone-nav-item > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .app-shell__phone-nav-item[aria-current='page'] {
@@ -223,7 +188,7 @@ body {
 
   .app-shell__nav-item {
     display: flex;
-    height: 40px;
+    min-height: 40px;
     align-items: center;
     justify-content: center;
     padding: var(--spacing-xs) var(--spacing-sm);
@@ -240,7 +205,7 @@ body {
   }
 
   .app-shell__header {
-    flex-basis: 67px;
+    min-height: 67px;
     padding: 0 var(--spacing-2xl);
   }
 
@@ -285,8 +250,6 @@ body {
     display: block;
     margin-bottom: var(--spacing-sm);
     color: var(--color-text-muted);
-    font-size: 11px;
-    line-height: 16px;
   }
 
   .app-shell__nav-item {
@@ -294,9 +257,10 @@ body {
     gap: var(--spacing-sm);
   }
 
+  .app-shell__nav-heading,
   .app-shell__nav-label {
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

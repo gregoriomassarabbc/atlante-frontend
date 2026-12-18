@@ -1,0 +1,8 @@
+{
+  "fileKey": "O61wxesxW9PyN7Yu84gHqm",
+  "BoardIcon": { "frame": "2337:2", "light": "2337:3", "dark": "2337:7", "tone": "primary" },
+  "EyeIcon": { "frame": "2340:2", "light": "2340:3", "dark": "2340:7", "tone": "muted" },
+  "WarningIcon": { "frame": "2371:222", "light": "2371:223", "dark": "2371:227", "tone": "danger" },
+  "CloseIcon": { "frame": "2372:222", "light": "2372:223", "dark": "2372:226", "tone": "muted" },
+  "CheckmarkIcon": { "frame": "2384:318", "light": "2384:321", "dark": "2384:325", "tone": "text/on-accent (user-approved accessible paint override)" }
+}
