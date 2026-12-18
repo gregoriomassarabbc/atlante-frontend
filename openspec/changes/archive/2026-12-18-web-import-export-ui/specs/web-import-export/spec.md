@@ -6,7 +6,11 @@ behavior independently of later live API integration and application hosting.
 ## ADDED Requirements
 
 ### Requirement: Transfer flows expose host-owned entry and completion
-Web import SHALL expose an all-boards entry contract and return the imported shared Board to its host on success. Export SHALL accept the open board's identity and leave the user at that context. These flows SHALL work against an injected repository without requiring live routes or HTTP.
+Web import SHALL expose an all-boards entry contract and return the imported shared Board to its host on success. Export SHALL accept the open board's identity and host-supplied name and column, card and label counts, display those values in its summary without fetching them, and leave the user at that context. These flows SHALL work against an injected repository without requiring live routes or HTTP.
+
+#### Scenario: Export summary is displayed
+- **WHEN** the host opens export with a board name and counts
+- **THEN** the feature displays those supplied values without fetching summary data
 
 #### Scenario: Import succeeds
 - **WHEN** the repository returns an imported Board
@@ -121,8 +125,28 @@ Outside pending transfer, web flows SHALL support the existing design-system dis
 - **THEN** the stale result does not restore the old selection or trigger import
 
 ### Requirement: Feature delivery respects localization and visual prerequisites
-Web transfer UI SHALL use the separately delivered localization foundation and existing native design-system behavior. Visual implementation SHALL first inspect the actual approved Figma states and stop on missing states or conflicts with the confirmed simple flow, rather than inventing layouts or adding preview/matching behavior.
+This change SHALL first deliver typed i18next/react-i18next setup, bundled English common/transfer resources, app initialization/provider wiring and an isolated test provider. Transfer UI SHALL use this foundation and existing native design-system behavior. English SHALL be the active and fallback language. Visual work SHALL first inspect approved Figma states and stop on missing states or conflicts with the confirmed simple flow.
 
-#### Scenario: Prerequisite is missing
-- **WHEN** localization is unavailable or the required Figma state is missing or contradictory
-- **THEN** implementation reports that specific blocker rather than adding global infrastructure, hard-coded copy or an approximate design
+#### Scenario: Localization scope stays bounded
+- **WHEN** this change adds localization infrastructure and copy
+- **THEN** it adds no locale detection/persistence, language picker, additional languages, remote loading, broad shell/showcase copy conversion or general form-translation framework
+
+#### Scenario: Transfer text is rendered
+- **WHEN** transfer UI renders visible copy, accessible labels or safe error feedback
+- **THEN** that text comes from typed English common/transfer resources through the initialized provider rather than hard-coded copy or raw backend messages
+
+#### Scenario: Translation key does not exist
+- **WHEN** application or test code uses a translation key absent from the bundled typed resources
+- **THEN** the typecheck gate rejects that key
+
+#### Scenario: Translation tests are isolated
+- **WHEN** separate component tests initialize their translation providers
+- **THEN** each uses a fresh initialized instance without leaking resource or language changes to another test
+
+#### Scenario: Translation network is unavailable
+- **WHEN** the app initializes or transfer tests run without a translation service
+- **THEN** bundled resources provide English active/fallback translations without translation network requests
+
+#### Scenario: Visual prerequisite is missing
+- **WHEN** the required Figma state is missing or contradictory
+- **THEN** implementation reports that specific blocker rather than inventing an approximate design or adding preview/matching behavior

@@ -63,7 +63,7 @@ The Figma file currently describes these product areas: access/authentication; w
 ### External services and browser support
 
 - No frontend analytics or error-reporting service is configured. Ask before adding an external service or third-party script; never send credentials, tokens, or personal data in diagnostic output.
-- Support the current and previous major versions of Chrome, Edge, Firefox, and Safari, including Safari on iOS and Chrome on Android. Check compatibility and provide an agreed fallback before relying on browser-specific APIs.
+- Support current desktop Chrome and Safari. Check compatibility and provide an agreed fallback before relying on browser-specific APIs.
 
 ## Design source of truth
 

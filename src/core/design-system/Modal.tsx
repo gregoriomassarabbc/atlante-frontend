@@ -28,7 +28,7 @@ export type ModalProps = {
       kind: 'sheet'
       layout: 'side' | 'bottom'
       tone?: never
-      isProgress?: never
+      isProgress?: boolean
     }
 )
 

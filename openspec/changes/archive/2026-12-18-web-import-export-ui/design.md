@@ -10,9 +10,11 @@ types live in `src/core/domain`; native CSS components live in
 Radix/Tailwind structure.
 
 `Modal.tsx` already supports explicit variants, focus containment/return and
-non-dismissible progress. The existing phone mode is below 780 CSS px; it is
-not permission to invent a feature layout. Localization is not installed and
-must arrive separately. Actual Figma inspection remains required before visual
+non-dismissible progress. The user approved a transfer-specific layout
+breakpoint: full-screen below 760 CSS px, side sheet at 760 CSS px and above.
+The existing shared phone mode remains unchanged. Localization is not installed;
+this change now includes its bounded foundation first. Actual Figma inspection
+remains required before visual
 implementation; a page catalog is not sufficient design evidence.
 
 ## Goals / Non-Goals
@@ -20,10 +22,13 @@ implementation; a page catalog is not sufficient design evidence.
 **Goals:** Make browser I/O replaceable, keep destructive POST uncertainty
 explicit and make transfer interactions testable without networking or routes.
 Separate export acquisition from browser delivery so retry preserves a snapshot.
+Deliver the minimal typed English localization needed by these flows.
 
 **Non-Goals:** A generated API model, HTTP adapter, fake endpoint, runtime fake
 repository, app route, cache integration, JSON validator, preview/matching
-workflow, localization bootstrap or new UI toolkit.
+workflow or new UI toolkit. Localization excludes locale detection/persistence,
+a language picker, additional languages, remote loading/services, broad conversion
+of existing shell/showcase copy and a general form-translation framework.
 
 ## Decisions
 
@@ -56,6 +61,11 @@ fresh loading, not after queueing an invalidation. The separate acknowledgment
 explicitly attests to inspection and duplicate risk; a resolved reload alone
 never enables retry. The connect chunk must make the refreshed list inspectable
 while preserving the feature draft; this chunk tests that port with a double.
+
+The export host also supplies the open board's name and counts of columns,
+cards and labels for the designed summary, alongside its identity. The feature
+displays those values without an additional fetch; live host wiring remains in
+the connect chunk.
 
 Keep repository doubles in tests only. Do not wire one into the app to create
 a demo product flow. This follows the explicitly approved UI-only breakdown,
@@ -159,15 +169,39 @@ re-exporting on delivery retry would change the snapshot unnecessarily.
 
 ### 5. Presentation, lifecycle and accessibility (D5, D11, D12)
 
+#### Minimal localization foundation
+
+Add only the compatible `i18next` and `react-i18next` packages and their lockfile
+changes. Put the instance factory, resource registration and TypeScript module
+augmentation under `src/core/i18n`. Derive valid namespace/key types from bundled
+English resources at `src/core/i18n/locales/en/common.json` and
+`src/core/i18n/locales/en/import-export.json`; core must not import feature code.
+Keep common copy limited to shared words the transfer flow needs and add transfer
+copy alongside implementation of its approved states.
+
+The existing `src/App.tsx` creates/owns the app instance and wires its provider.
+Complete initialization before translated consumers render. English is both the
+active and fallback language; no detection, persistence, language control, extra
+locale, translation request or service is added. Preserve current router/query
+composition and do not add a live transfer host.
+
+Provide a test-only provider/helper with a fresh instance per test and await its
+initialization before rendering. Tests must not depend on a global singleton or
+leak resource/language mutations. Verify valid translated rendering and
+compile-time rejection of invalid keys. Format any transfer dates/numbers with
+the active locale and use interpolation rather than concatenation.
+
+#### Visual gate and interaction
+
 Before visual code, inspect actual Import & Export Figma frames and all needed
 error/recovery/progress/responsive variants. The catalog's preview/matching
 entries conflict with this simple flow if treated as requirements; stop on an
 actual conflict instead of silently implementing them or approximating new UI.
 Use existing primitives/tokens and explicit overlay layout variants.
 
-Use the separately delivered react-i18next setup, typed feature resources and
-localized safe error/field-code mapping. No app-wide provider/dependency is added
-here and no raw backend message is a translation fallback.
+Use this change's completed localization foundation, typed feature resources and
+localized safe error/field-code mapping. No raw backend message is a translation
+fallback, and no unrelated provider or dependency is added.
 
 Use Modal's progress mode during repository transfer: no close/action controls,
 no Escape/scrim dismissal, indeterminate status and focus containment. Outside
@@ -179,12 +213,20 @@ known successful import into a retryable transfer failure.
 
 File input, errors, key entry, confirmations and progress require accessible
 names/relationships and keyboard operation. Reuse reduced-motion behavior.
-No new breakpoint or bespoke interaction variant is inferred from sample frames.
+Use the approved transfer-specific breakpoint rather than inferring a new one
+from sample frames.
 
-**Alternative rejected:** bootstrapping translations or inventing missing
-Figma variants inside the feature hides unresolved shared prerequisites.
+**Alternatives rejected:** retaining a separate localization prerequisite leaves
+the feature blocked; hard-coded copy bypasses repository policy. The approved
+bounded core/app setup addresses that prerequisite explicitly. Inventing missing
+Figma variants remains prohibited.
 
 ### 6. Verification
+
+First verify typed common/transfer keys, deterministic English active/fallback
+rendering through the app provider, no translation network dependency and
+fresh-instance test isolation. Use the existing typecheck gate for negative
+key-typing assertions and Vitest/Testing Library for provider behavior.
 
 Use existing Vitest for pure transition/normalization cases and Testing Library
 for role-driven screen/feature tests with hand-written deferred repository and
@@ -201,10 +243,16 @@ resource cleanup on both successful and failing adapter paths and one host
 success callback. No live backend or new E2E tooling is required for this chunk.
 
 Real browser file-picker/download behavior is not proved by JSDOM. During
-implementation, manually verify current/previous Chrome, Edge, Firefox and
-Safari, including iOS Safari and Android Chrome, using an isolated harness rather
-than a committed fake route. Record handoff limitations honestly. Live transfer
-and host integration are verified later by the connect chunk.
+implementation, manually verify current desktop Chrome and Safari using an
+isolated harness rather than a committed fake route. Record handoff limitations
+honestly. Live transfer and host integration are verified later by the connect
+chunk.
+
+The user reported that the isolated test-data harness passed its picker,
+download-content and object-URL-release checks in desktop Chrome and Safari,
+including an asynchronous export acquisition. No blocked handoff or activation
+limitation was reported. This observation does not guarantee future downloads or
+prove disk persistence in general.
 
 ## Risks / Trade-offs
 
@@ -218,15 +266,19 @@ and host integration are verified later by the connect chunk.
   no disk-save guarantee.
 - [Complete export can use substantial memory] -> Release buffers/URLs promptly;
   do not invent a cap or claim streaming is implemented.
-- [Localization and Figma are unavailable prerequisites today] -> Complete the
-  plan, but stop the dependent implementation rather than hide a setup/design
-  decision inside this feature.
+- [Localization is not installed today] -> Deliver only the approved typed
+  English core/app foundation before localized feature UI, with no unrelated
+  localization expansion.
+- [Figma inspection remains outstanding] -> Stop visual implementation on
+  unavailable, missing or conflicting design context rather than invent states.
 
 ## Migration Plan
 
 This is additive feature work behind injected ports with no live app hosting.
 No database migration, API change or production data conversion is needed.
-After prerequisites are met, implement/test the isolated feature, then let
+First implement/test the bounded localization foundation; after the visual gate
+is met, implement/test the isolated feature, then let
 `web-import-export-connect` supply the real repository, entry placement,
-reload/review UI and navigation. Rollback removes the unused feature without
-changing server data; it cannot reverse a later completed real import.
+reload/review UI and navigation. Rollback removes the unused feature and its
+localization additions if no other consumer depends on them, without changing
+server data; it cannot reverse a later completed real import.

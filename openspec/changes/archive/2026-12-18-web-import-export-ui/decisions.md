@@ -14,6 +14,10 @@ Import uses pick, confirm and one blocking operation, with conservative recovery
 when the outcome is unknown. Actual HTTP, hosting and navigation belong to the
 later connect chunk.
 
+The user subsequently approved revising all five planning artifacts to include
+the bounded English-only localization foundation below. This approval covers
+planning revisions only; implementation remains paused.
+
 ## Decisions
 
 ### D1 - Entry points and composition
@@ -99,6 +103,15 @@ later connect chunk.
 - **Why**: Broad browser support and preservation of the exported snapshot.
 - **Depends on**: D1, D5
 
+### D13 - Export summary
+- **Question**: How does the export screen obtain its designed board summary?
+- **Decision**: The host supplies the board name and counts of columns, cards
+  and labels alongside the board identity. The feature displays that summary
+  without fetching it or performing navigation.
+- **Alternatives**: Omit the summary; wait for a different design.
+- **Why**: Preserve the Figma summary without inventing a data source.
+- **Depends on**: D1, D9
+
 ### D10 - Architecture and tests
 - **Question**: Which layer owns behavior before a real backend exists?
 - **Decision**: Feature-local repository contract, Root/Screen composition,
@@ -110,13 +123,18 @@ later connect chunk.
 - **Why**: The breakdown explicitly separates UI and connect work.
 - **Depends on**: D1-D9
 
-### D11 - Localization prerequisite
+### D11 - Localization foundation
 - **Question**: Should this feature bootstrap app-wide localization?
-- **Decision**: No. Use the separately delivered react-i18next foundation and
-  add feature resources; treat its absence as a prerequisite, not permission
-  to hard-code text or silently add global infrastructure.
-- **Alternatives**: Bootstrap i18next inside this chunk; ship hard-coded copy.
-- **Why**: Shared setup should not be hidden inside a feature.
+- **Decision**: This change first delivers minimal typed i18next/react-i18next
+  infrastructure under `src/core/i18n`, bundled English `common` and
+  `import-export` resources, initialization/provider wiring in the existing
+  `src/App.tsx`, and an isolated test provider. Localized transfer UI follows.
+  English is the active and fallback language. Only i18next/react-i18next,
+  their lockfile changes and the necessary core/app wiring are added.
+- **Alternatives**: Keep localization as a separately delivered prerequisite;
+  ship hard-coded copy.
+- **Why**: Explicitly include the missing foundation without hiding shared
+  setup inside a feature or expanding localization beyond transfer needs.
 - **Depends on**: D6, D10
 
 ### D12 - Design gate and scope
@@ -128,6 +146,16 @@ later connect chunk.
   because the Figma page catalog mentions them.
 - **Why**: Repository visual-design policy remains authoritative.
 - **Depends on**: D2, D5, D10
+
+### D14 - Transfer layout breakpoint
+- **Decision**: The transfer view is full-screen below 760 CSS px and a side
+  sheet at 760 CSS px and above. This applies to the transfer feature only.
+- **Why**: The 390 px and 760 px Figma examples use different layouts; the
+  existing shared 780 px breakpoint does not match the latter.
+
+### D15 - Browser support
+- **Decision**: Support current desktop Chrome and Safari only.
+- **Why**: The user narrowed compatibility for this bootcamp project.
 
 ## Facts
 
@@ -159,12 +187,13 @@ later connect chunk.
   file dropping, percentage progress, async jobs and cancellation guarantees.
 - File System Access, persistent file handles, offline drafts, analytics or
   third-party services.
+- Locale detection or persistence, a language picker, additional languages,
+  remote translation loading, broad conversion of existing shell/showcase copy,
+  a general form-translation framework or unrelated dependencies.
 - Application implementation or commits during this planning workflow.
 
 ## Deferred
 
-- Deliver app-wide localization as a separate prerequisite before implementing
-  localized feature UI; no local bootstrap substitute.
 - Inspect/confirm relevant actual Figma frames and missing/conflicting states
   before visual implementation; do not silently restore preview/matching.
 - Real repository mapping, host reload/navigation and local-backend verification
